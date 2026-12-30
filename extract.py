@@ -68,6 +68,7 @@ for path in glob.glob("input/*.txt"):
         if jp_index is None:
             continue
         jp = re.sub(r"<[^>]+>", "", fields[jp_index]).strip()
+        jp = re.sub(r"\[[^\]]*\]", "", jp).strip()
         en = ""
         for f in fields[jp_index+1:]:
             if re.search(r"[A-Za-z]", f) and "http" not in f:
